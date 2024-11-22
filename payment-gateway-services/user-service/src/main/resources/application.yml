@@ -1,0 +1,51 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payment_gateway
+    username: postgres
+    password: postgres
+    hikari:
+      auto-commit: false
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        temp:
+          use_jdbc_metadata_defaults: false
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-time: 3600000
+
+super-admin:
+  username: super_admin
+  email: superadmin@email.com
+  first-name: John
+  middle-name: Henry
+  last-name: Doe
+  mobile-number: +639123456789
+  password: ${SUPER_ADMIN_PASSWORD:Password123!}
+
+
+logging:
+  level:
+    com.electric_titans.userservice: DEBUG # Set to warn for production
+
+stripe:
+  api:
+    key: ${STRIPE_API_KEY}
