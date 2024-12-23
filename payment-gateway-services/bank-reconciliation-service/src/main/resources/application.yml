@@ -1,0 +1,30 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: bank-reconciliation-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payment_gateway
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-time: 3600000
+
+stripe:
+  api:
+    key: ${STRIPE_API_KEY}
+    base-url: https://api.stripe.com
+  webhook:
+    secret: ${STRIPE_WEBHOOK_SECRET}
