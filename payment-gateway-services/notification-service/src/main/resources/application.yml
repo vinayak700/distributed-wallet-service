@@ -1,0 +1,40 @@
+server:
+  port: 8087
+
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  application:
+    name: notification-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payment_gateway
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: notification-service
+
+brevo:
+  api-key: ${BREVO_API_KEY}
+  sender-email: ${BREVO_SENDER_EMAIL:noreply@yourdomain.com}
+  sender-name: ${BREVO_SENDER_NAME:Wallet Service}
+  template:
+    user-created: 1
+    transaction-created: 2
+    payment-succeeded: 3
+    reconciliation-finished: 4
+
+security:
+  basic:
+    enabled: false
+
+
+
